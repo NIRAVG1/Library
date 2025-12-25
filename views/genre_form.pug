@@ -1,0 +1,11 @@
+extends layout
+
+block content
+  h1= title
+
+  form(method='POST')
+    div.form-group
+      label(for='name') Genre name:
+      input#name.form-control(type='text', name='name', required=true)
+
+    button.btn.btn-primary(type='submit') Submit

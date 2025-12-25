@@ -1,0 +1,59 @@
+#!/usr/bin/env node
+
+/**
+ * Module dependencies.
+ */
+
+const app = require("../app");
+const debug = require("debug")("express-locallibrary-tutorial:server");
+const http = require("http");
+const mongoose = require("mongoose");
+
+/**
+ * Get port from environment and store in Express.
+ */
+
+const port = normalizePort(process.env.PORT || "3000");
+app.set("port", port);
+
+/**
+ * Create HTTP server.
+ */
+
+const server = http.createServer(app);
+
+/**
+ * Set up mongoose connection
+ */
+
+mongoose.set("strictQuery", false);
+
+const mongoDB =
+  "mongodb+srv://niravg277_db_user:Test12345@cluster0.kdnwiaq.mongodb.net/local_library?retryWrites=true&w=majority&appName=Cluster0";
+
+mongoose
+  .connect(mongoDB, {
+    serverSelectionTimeoutMS: 5000,
+  })
+  .then(() => {
+    console.log("MongoDB connected");
+
+    server.listen(port, () => {
+      console.log(`Server running on http://localhost:${port}`);
+    });
+  })
+  .catch((err) => {
+    console.error("MongoDB connection error:", err);
+    process.exit(1);
+  });
+
+/**
+ * Normalize a port into a number, string, or false.
+ */
+
+function normalizePort(val) {
+  const port = parseInt(val, 10);
+  if (isNaN(port)) return val;
+  if (port >= 0) return port;
+  return false;
+}
