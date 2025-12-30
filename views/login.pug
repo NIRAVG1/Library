@@ -1,0 +1,37 @@
+extends layout
+
+block content
+  .container.mt-5
+    .row.justify-content-center
+      .col-md-6
+        h2.text-center.mb-4 Login
+
+        if error
+          .alert.alert-danger #{error}
+
+        form(method="POST", action="/users/login")
+          .mb-3
+            label.form-label(for="username") Username
+            input.form-control(
+              type="text",
+              name="username",
+              id="username",
+              placeholder="Enter username",
+              required
+            )
+
+          .mb-3
+            label.form-label(for="password") Password
+            input.form-control(
+              type="password",
+              name="password",
+              id="password",
+              placeholder="Enter password",
+              required
+            )
+
+          button.btn.btn-primary.w-100(type="submit") Login
+
+        p.text-center.mt-3
+          | Don’t have an account?
+          a(href="/users/signup")  Sign up
