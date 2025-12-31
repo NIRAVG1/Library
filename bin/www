@@ -29,7 +29,6 @@ const server = http.createServer(app);
 mongoose.set("strictQuery", false);
 
 const mongoDB =
-  "mongodb+srv://niravg277_db_user:Test12345@cluster0.kdnwiaq.mongodb.net/local_library?retryWrites=true&w=majority&appName=Cluster0";
 
 mongoose
   .connect(mongoDB, {
